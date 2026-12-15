@@ -1,405 +1,88 @@
 <!DOCTYPE html>
 <html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vertaalhulp voor Leerlingen</title>
-    <style>
-        :root {
-            --bg-color: #f5f5f5;
-            --container-bg: #fff;
-            --text-color: #333;
-            --input-bg: #fff;
-            --input-border: #ddd;
-            --button-bg: #3498db;
-            --button-text: #fff;
-            --output-bg: #fff;
-            --output-border: #ddd;
-        }
-
-        .dark-mode {
-            --bg-color: #222;
-            --container-bg: #111;
-            --text-color: #eee;
-            --input-bg: #333;
-            --input-border: #444;
-            --button-bg: #3498db;
-            --button-text: #fff;
-            --output-bg: #333;
-            --output-border: #444;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .container {
-            background-color: var(--container-bg);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            color: var(--text-color);
-            text-align: center;
-        }
-
-        .theme-toggle {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .theme-toggle label {
-            cursor: pointer;
-        }
-
-        textarea {
-            width: 100%;
-            height: 120px;
-            margin: 10px 0;
-            padding: 10px;
-            border: 1px solid var(--input-border);
-            border-radius: 5px;
-            font-size: 16px;
-            background-color: var(--input-bg);
-            color: var(--text-color);
-            resize: vertical;
-            transition: border 0.3s, background-color 0.3s;
-        }
-
-        .listening {
-            border: 2px solid #3498db;
-            background-color: rgba(52, 152, 219, 0.1);
-        }
-
-        .language-selector, .speed-selector {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            margin: 10px 0;
-            flex-wrap: wrap;
-        }
-
-        .language-pair, .speed-pair {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        select, button {
-            padding: 10px 15px;
-            border: 1px solid var(--input-border);
-            border-radius: 5px;
-            font-size: 16px;
-            background-color: var(--input-bg);
-            color: var(--text-color);
-            cursor: pointer;
-        }
-
-        button {
-            background-color: var(--button-bg);
-            color: var(--button-text);
-            border: none;
-            transition: all 0.3s;
-            border-radius: 25px;
-            font-weight: bold;
-        }
-
-        button:hover {
-            opacity: 0.9;
-            transform: scale(1.05);
-        }
-
-        .button-group {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 20px 0;
-            flex-wrap: wrap;
-        }
-
-        #outputText {
-            margin-top: 20px;
-            padding: 15px;
-            border: 1px solid var(--output-border);
-            border-radius: 5px;
-            background-color: var(--output-bg);
-            color: var(--text-color);
-            min-height: 60px;
-            text-align: left;
-            font-size: 16px;
-        }
-
-        .speed-selector input[type="range"] {
-            width: 200px;
-            cursor: pointer;
-        }
-
-        .speed-selector span {
-            min-width: 40px;
-            text-align: center;
-        }
-
-        @media (max-width: 600px) {
-            .language-selector, .speed-selector {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .language-pair, .speed-pair {
-                justify-content: center;
-            }
-            button {
-                width: 100%;
-                margin-bottom: 10px;
-            }
-        }
-    </style>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertaalhulp voor Leerlingen</title>
+<style>
+:root{--bg:#f5f5f5;--panel:#fff;--text:#333;--border:#ddd;--button:#3498db}
+.dark-mode{--bg:#222;--panel:#111;--text:#eee;--border:#555}
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;max-width:800px;margin:auto;padding:20px;background:var(--bg);color:var(--text)}
+.container{background:var(--panel);padding:20px;border-radius:10px;box-shadow:0 2px 10px #0002}h1{text-align:center}
+.theme-toggle,.language-selector,.speed-selector,.button-group{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.language-pair{display:flex;align-items:center;gap:10px}textarea{width:100%;height:120px;padding:10px;border:1px solid var(--border);border-radius:5px;font-size:16px;resize:vertical}
+textarea,select{background:var(--panel);color:var(--text)}select,button{padding:10px 15px;border:1px solid var(--border);border-radius:5px;font-size:16px}
+button{background:var(--button);color:white;border:0;border-radius:25px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+.listening{outline:2px solid #3498db}#outputText{margin-top:20px;padding:15px;border:1px solid var(--border);border-radius:5px;min-height:60px;white-space:pre-wrap;overflow-wrap:anywhere}
+#status{min-height:1.4em}#speedControl{width:200px}@media(max-width:600px){.button-group button{width:100%}}
+</style>
 </head>
-<body>
-    <div class="container">
-        <h1>🌍 Vertaalhulp voor Leerlingen</h1>
-
-        <div class="theme-toggle">
-            <label for="themeSwitch">Donkere modus:</label>
-            <input type="checkbox" id="themeSwitch" onclick="toggleTheme()">
-        </div>
-
-        <p>Typ of spreek je tekst en kies de talen:</p>
-
-        <div class="input-section">
-            <textarea id="inputText" placeholder="Typ hier je tekst..."></textarea>
-        </div>
-
-        <div class="language-selector">
-            <div class="language-pair">
-                <label for="sourceLang">Van:</label>
-                <select id="sourceLang">
-                    <option value="nl">🇳🇱 Nederlands</option>
-                    <option value="en">🇬🇧 Engels</option>
-                    <option value="ar">🇸🇦 Arabisch</option>
-                    <option value="tr">🇹🇷 Turks</option>
-                </select>
-            </div>
-            <div class="language-pair">
-                <label for="targetLang">Naar:</label>
-                <select id="targetLang">
-                    <option value="en">🇬🇧 Engels</option>
-                    <option value="nl">🇳🇱 Nederlands</option>
-                    <option value="ar">🇸🇦 Arabisch</option>
-                    <option value="tr">🇹🇷 Turks</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="speed-selector">
-            <label for="speedControl">Voorleessnelheid:</label>
-            <input type="range" id="speedControl" min="0.5" max="2.0" step="0.1" value="1.0">
-            <span id="speedValue">1.0</span>
-        </div>
-
-        <div class="button-group">
-            <button onclick="translateText()">Vertalen</button>
-            <button onclick="startListening()">🎤 Spraak opnemen</button>
-            <button onclick="stopListening()">⏹️ Stop opname</button>
-            <button onclick="speakText()">🔊 Voorlezen</button>
-        </div>
-
-        <h3>Vertaalde tekst:</h3>
-        <div id="outputText"></div>
-    </div>
-
-    <script>
-        // Variabele om de recognition bij te houden (MOET GLOBAAL ZIJN!)
-        let recognition;
-
-        // Functie om het thema te wisselen
-        function toggleTheme() {
-            const body = document.body;
-            const isDarkMode = body.classList.toggle("dark-mode");
-            localStorage.setItem("darkMode", isDarkMode);
-        }
-
-        // Functie om de juiste taalcode te returnen
-        function getLanguageCode(lang) {
-            switch (lang) {
-                case "nl": return "nl-NL";
-                case "en": return "en-US";
-                case "ar": return "ar-SA";
-                case "tr": return "tr-TR";
-                default: return "en-US";
-            }
-        }
-
-        // Controleer of de gebruiker eerder donkere modus heeft gekozen
-        document.addEventListener("DOMContentLoaded", () => {
-            const savedTheme = localStorage.getItem("darkMode");
-            if (savedTheme === "true") {
-                document.body.classList.add("dark-mode");
-                document.getElementById("themeSwitch").checked = true;
-            }
-
-            // Voeg een event listener toe voor de snelheidsregelaar
-            const speedControl = document.getElementById("speedControl");
-            const speedValue = document.getElementById("speedValue");
-            speedControl.addEventListener("input", () => {
-                speedValue.textContent = speedControl.value;
-            });
-        });
-
-        // Spraakherkenning starten
-        function startListening() {
-            // Stop eventuele bestaande herkenning
-            if (recognition && recognition.state !== "inactive") {
-                recognition.stop();
-            }
-
-            // Controleer of de browser spraakherkenning ondersteunt
-            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-                alert("Je browser ondersteunt spraakherkenning niet. Gebruik Chrome of Edge.");
-                return;
-            }
-
-            // Initialiseer de spraakherkenning
-            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-            recognition.lang = getLanguageCode(document.getElementById("sourceLang").value);
-            recognition.continuous = false;
-            recognition.interimResults = false;
-
-            // Event handlers voor spraakherkenning
-            recognition.onstart = () => {
-                document.getElementById("inputText").placeholder = "Aan het luisteren...";
-                document.getElementById("inputText").classList.add("listening");
-            };
-
-            recognition.onend = () => {
-                document.getElementById("inputText").placeholder = "Typ hier je tekst...";
-                document.getElementById("inputText").classList.remove("listening");
-            };
-
-            recognition.onerror = (event) => {
-                console.error("Spraakherkenning fout:", event.error);
-                document.getElementById("inputText").placeholder = "Typ hier je tekst...";
-                document.getElementById("inputText").classList.remove("listening");
-
-                if (event.error === "not-allowed") {
-                    alert("Microfoontoestemming is geblokkeerd. Geef toestemming in je browserinstellingen.");
-                } else if (event.error === "no-speech") {
-                    alert("Geen spraak gedetecteerd. Probeer het opnieuw.");
-                } else {
-                    alert("Er is een fout opgetreden: " + event.error);
-                }
-            };
-
-            recognition.onresult = (event) => {
-                const transcript = event.results[0][0].transcript;
-                document.getElementById("inputText").value = transcript;
-                document.getElementById("inputText").placeholder = "Typ hier je tekst...";
-                document.getElementById("inputText").classList.remove("listening");
-            };
-
-            // Start de spraakherkenning
-            recognition.start();
-        }
-
-        // Spraakherkenning stoppen
-        function stopListening() {
-            if (recognition && recognition.state !== "inactive") {
-                recognition.stop();
-                document.getElementById("inputText").placeholder = "Typ hier je tekst...";
-                document.getElementById("inputText").classList.remove("listening");
-            }
-        }
-
-        // Vertaalfunctie
-        async function translateText() {
-            const inputText = document.getElementById("inputText").value;
-            const sourceLang = document.getElementById("sourceLang").value;
-            const targetLang = document.getElementById("targetLang").value;
-
-            if (!inputText) {
-                alert("Voer eerst tekst in!");
-                return;
-            }
-
-            document.getElementById("outputText").textContent = "Vertalen...";
-
-            try {
-                const response = await fetch(
-                    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(inputText)}&langpair=${sourceLang}|${targetLang}`
-                );
-                const data = await response.json();
-
-                if (data.responseStatus === 200) {
-                    document.getElementById("outputText").textContent = data.responseData.translatedText;
-                } else {
-                    document.getElementById("outputText").textContent = "Fout bij vertalen. Probeer het opnieuw.";
-                }
-            } catch (error) {
-                console.error("Fout:", error);
-                document.getElementById("outputText").textContent = "Er is een fout opgetreden.";
-            }
-        }
-
-        // Voorleesfunctie met snelheidsregelaar
-        async function speakText() {
-            const outputText = document.getElementById("outputText").textContent;
-            const targetLang = document.getElementById("targetLang").value;
-
-            if (!outputText || outputText === "Vertaalde tekst:" || outputText === "Vertalen...") {
-                alert("Er is geen tekst om voor te lezen. Vertaal eerst een tekst.");
-                return;
-            }
-
-            const apiKey = "AIzaSyDdCs_immUKneGqEkLETp0biqAEDFKqLB0"; // VERVANG DIT DOOR JE EIGEN API-SLEUTEL
-            const languageCode = getLanguageCode(targetLang);
-
-            // Haal de ingestelde snelheid op
-            const speed = parseFloat(document.getElementById("speedControl").value);
-
-            try {
-                const response = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${apiKey}`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        input: { text: outputText },
-                        voice: {
-                            languageCode: languageCode,
-                            ssmlGender: "NEUTRAL"
-                        },
-                        audioConfig: {
-                            audioEncoding: "MP3",
-                            speakingRate: speed // Gebruik de ingestelde snelheid
-                        }
-                    })
-                });
-
-                if (!response.ok) {
-                    const errorData = await response.json();
-                    throw new Error(`Fout bij het ophalen van audio: ${response.status} ${response.statusText}. Details: ${JSON.stringify(errorData)}`);
-                }
-
-                const data = await response.json();
-                const audioContent = data.audioContent;
-                const audio = new Audio(`data:audio/mp3;base64,${audioContent}`);
-                audio.play();
-            } catch (error) {
-                console.error("Fout bij voorlezen:", error);
-                alert(`Fout bij voorlezen: ${error.message}`);
-            }
-        }
-    </script>
-</body>
-</html>
+<body><main class="container">
+<h1>🌍 Vertaalhulp voor Leerlingen</h1>
+<div class="theme-toggle"><label for="themeSwitch">Donkere modus:</label><input type="checkbox" id="themeSwitch"></div>
+<p>Typ of spreek je tekst en kies de talen:</p>
+<textarea id="inputText" placeholder="Typ hier je tekst..." aria-label="Tekst om te vertalen"></textarea>
+<div class="language-selector">
+<div class="language-pair"><label for="sourceLang">Van:</label><select id="sourceLang"><option value="nl">🇳🇱 Nederlands</option><option value="en">🇬🇧 Engels</option><option value="ar">🇸🇦 Arabisch</option><option value="tr">🇹🇷 Turks</option></select></div>
+<div class="language-pair"><label for="targetLang">Naar:</label><select id="targetLang"><option value="en">🇬🇧 Engels</option><option value="nl">🇳🇱 Nederlands</option><option value="ar">🇸🇦 Arabisch</option><option value="tr">🇹🇷 Turks</option></select></div>
+</div>
+<div class="speed-selector"><label for="speedControl">Voorleessnelheid:</label><input type="range" id="speedControl" min="0.5" max="2" step="0.1" value="1"><output id="speedValue">1.0</output></div>
+<div class="button-group"><button type="button" id="translateBtn">Vertalen</button><button type="button" id="listenBtn">🎤 Spraak opnemen</button><button type="button" id="stopBtn">⏹️ Stop opname</button><button type="button" id="speakBtn">🔊 Voorlezen</button></div>
+<p id="status" role="status" aria-live="polite"></p><h3>Vertaalde tekst:</h3><div id="outputText" aria-live="polite"></div>
+</main>
+<script>
+// VERVANG dit adres door de URL van jouw Cloudflare Worker (zonder afsluitende slash).
+const WORKER_URL = 'https://vertaalhulp-spraak.hbdocent.workers.dev';
+const $ = id => document.getElementById(id);
+const languages = {nl:'nl-NL',en:'en-US',ar:'ar-SA',tr:'tr-TR'};
+let recognition = null, audio = null, translated = false;
+function status(message){$('status').textContent=message;}
+$('themeSwitch').checked=localStorage.getItem('darkMode')==='true';
+document.body.classList.toggle('dark-mode',$('themeSwitch').checked);
+$('themeSwitch').addEventListener('change',e=>{document.body.classList.toggle('dark-mode',e.target.checked);localStorage.setItem('darkMode',String(e.target.checked));});
+$('speedControl').addEventListener('input',e=>{$('speedValue').textContent=Number(e.target.value).toFixed(1);});
+$('inputText').addEventListener('input',()=>{translated=false;});
+$('sourceLang').addEventListener('change',()=>{translated=false;});
+$('targetLang').addEventListener('change',()=>{translated=false;});
+$('translateBtn').addEventListener('click',translateText);
+$('listenBtn').addEventListener('click',startListening);
+$('stopBtn').addEventListener('click',stopListening);
+$('speakBtn').addEventListener('click',speakText);
+function startListening(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){status('Spraakherkenning wordt niet ondersteund. Probeer Chrome of Edge.');return;}
+ if(recognition){try{recognition.abort();}catch{}}
+ recognition=new SpeechRecognition();recognition.lang=languages[$('sourceLang').value];recognition.continuous=false;recognition.interimResults=false;
+ recognition.onstart=()=>{$('inputText').classList.add('listening');status('Aan het luisteren...');};
+ recognition.onend=()=>{$('inputText').classList.remove('listening');};
+ recognition.onerror=e=>{status('Spraakherkenning mislukt: '+e.error);};
+ recognition.onresult=e=>{$('inputText').value=e.results[0][0].transcript;translated=false;status('Spraak herkend.');};
+ try{recognition.start();}catch(e){status('Opname kon niet starten.');}
+}
+function stopListening(){if(recognition){try{recognition.stop();}catch{}}$('inputText').classList.remove('listening');}
+async function translateText(){
+ const text=$('inputText').value.trim(),source=$('sourceLang').value,target=$('targetLang').value;
+ if(!text){status('Voer eerst tekst in.');return;}
+ if(text.length>500){status('Gebruik maximaal 500 tekens per vertaling.');return;}
+ $('translateBtn').disabled=true;translated=false;status('Vertalen...');$('outputText').textContent='';
+ try{
+  if(source===target){$('outputText').textContent=text;translated=true;status('Klaar.');return;}
+  const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(source+'|'+target);
+  const response=await fetch(url);if(!response.ok)throw Error('Vertaalservice niet bereikbaar');
+  const data=await response.json();if(Number(data.responseStatus)!==200||!data.responseData?.translatedText)throw Error('Vertaling niet beschikbaar');
+  $('outputText').textContent=data.responseData.translatedText;translated=true;status('Vertaling gereed.');
+ }catch(e){status('Vertalen mislukt: '+e.message);}finally{$('translateBtn').disabled=false;}
+}
+async function speakText(){
+ const text=$('outputText').textContent.trim();
+ if(!translated||!text){status('Vertaal eerst een tekst.');return;}
+ if(WORKER_URL.includes('JOUW-WORKER')){status('Stel eerst de Cloudflare Worker-URL in de index.html in.');return;}
+ if(audio){audio.pause();audio=null;}
+ $('speakBtn').disabled=true;status('Audio wordt gemaakt...');
+ try{
+  const response=await fetch(WORKER_URL.replace(/\/$/,'')+'/speak',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,languageCode:languages[$('targetLang').value],speed:Number($('speedControl').value)})});
+  const data=await response.json();if(!response.ok)throw Error(data.error||'Voorlezen mislukt');
+  audio=new Audio('data:audio/mp3;base64,'+data.audioContent);
+  await audio.play();status('Audio wordt afgespeeld.');
+ }catch(e){status('Voorlezen mislukt: '+e.message);}finally{$('speakBtn').disabled=false;}
+}
+</script></body></html>
